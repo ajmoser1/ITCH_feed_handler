@@ -17,3 +17,11 @@ Shares      20      4       Int
 Stock       24      8       Alpha
 Price       32      4       Price (4)
 
+
+Messages from nasdaq
+
+00000000: 000c 5300 0000 000a 0bdb 1c48 984f 0027  ..S........H.O.
+0c means msg len 12. S means sys event msg. stock locate is always 0. tracking number is 0. Timestamp is 0a0bdb1c4898. event code 4f means O, the start of messages. H happened to appear because 48 represents an "H" even though 48 is part of the timestamp. The 0027 are the length of the next message, so 39 bytes. 
+
+00000010: 52 0001 0000 0a4ab8e6c034 4120202020202020 4e 20 00000064 4e 43 5a20 50 4e 20 31 4e 00000000 4e
+52 is R, for stock directory message. Locate code is 0001, so 1. Tracking number is 0000. Timestamp is 0a4ab8e6c034. Symbol is 4120202020202020. Market category is 4e or N for NYSE. Financial status is 20 so 'space' for not available. Round lot size is 00000064 or 100. Round lots only is 4e, N again for no order size restrictions. Issue classification is 43 or C for common stock. Issue subtype is 5a20 for Z for not applicable. Authenticity is 50 for P, live/production. Short sale threshold indicator is 4e for N for not restricted. IPO flag is 20 for space, not available. LULDReference price tier is 31 for 1 for tier 1 nms stocks and select etps. ETP flag is 4e for N, not an etp. Leverage factor is 00000000 for 0 leverage. Inverse indicator is 4e for N, not an inverse ETP.
