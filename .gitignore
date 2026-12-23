@@ -1,0 +1,5 @@
+build/
+data/
+*.gz
+*.bin
+.vscode/
