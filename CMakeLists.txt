@@ -28,6 +28,9 @@ target_link_libraries(itchbook PRIVATE project_options)
 add_executable(peek tools/peek.cpp)
 target_link_libraries(peek PRIVATE project_options)
 
+add_executable(count_types tools/count_types.cpp)
+target_link_libraries(count_types PRIVATE project_options)
+
 include(FetchContent)
 FetchContent_Declare(googletest
     GIT_REPOSITORY https://github.com/google/googletest.git
